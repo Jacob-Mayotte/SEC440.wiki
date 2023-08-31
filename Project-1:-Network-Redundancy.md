@@ -25,7 +25,7 @@
 ### Web-01 Configuration: 
 
 Step 3: Configuring web01
-
+- Set the network adapter under settings to LAN. 
 - I changed the password for the root account by running: `passwd`
 - I changed the hostname by running: `hostnamectl set-hostname web01-jacob`
 - Added my own sudo account by running: `adduser jacob' - 'passwd jacob' - 'usermod -aG wheel jacob`
@@ -33,3 +33,14 @@ Step 3: Configuring web01
 - I opened nmtui, and set the ip address to the assigned address: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/052820ab-671f-4057-83aa-542a09482bbd)
+
+
+### Xubuntu (LAN + WAN) configuration: 
+
+- For xubuntu - LAN: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/333bb0d7-e0d9-4d8d-a0e6-abd6a98b8e2d)
+
+- xbunutu - WAN: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d93ae5f0-984e-48fc-ba2c-bc6ef3da8959)
