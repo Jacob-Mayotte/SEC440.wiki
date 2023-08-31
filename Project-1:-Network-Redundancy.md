@@ -43,4 +43,15 @@ Step 3: Configuring web01
 
 - xbunutu - WAN: 
 
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d93ae5f0-984e-48fc-ba2c-bc6ef3da8959)
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d93ae5f0-984e-48fc-ba2c-bc6ef3da8959) 
+
+*** 
+### Create NAT Source rule on vyos01: 
+
+- `set nat source rule 10`
+- `set nat source rule 10 outbound-interface eth0` 
+- `set nat source rule 10 source address 10.0.5.0/24`
+- `set nat source rule translation address masquerade`  
+- Final Look: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/b904083c-8628-4d9d-8f18-34ef1a5c1f83)
