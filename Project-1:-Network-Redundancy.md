@@ -19,6 +19,17 @@
 
 - I then set the default gateway/dns server to the Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save.
 
-- I was then able to ping out to the internet - moving me onto networking vyos2. 
+- I was then able to ping out to the internet - moving into networking vyos2. 
 
 ***
+### Web-01 Configuration: 
+
+Step 3: Configuring web01
+
+- I changed the password for the root account by running: `passwd`
+- I changed the hostname by running: `hostnamectl set-hostname web01-jacob`
+- Added my own sudo account by running: `adduser jacob' - 'passwd jacob' - 'usermod -aG wheel jacob`
+- Then I logged into my new sudo account
+- I opened nmtui, and set the ip address to the assigned address: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/052820ab-671f-4057-83aa-542a09482bbd)
