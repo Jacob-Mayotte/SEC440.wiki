@@ -1,4 +1,4 @@
-Vyos1: 
+### Vyos1 & 2 Configuration: 
 
 - Network Adapters:
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/58f6628b-95f0-45fd-8968-807caa7c75b6)
@@ -19,6 +19,6 @@ Vyos1:
 
 - I then set the default gateway/dns server to the Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save.
 
-- I was then able to ping out to the internet
+- I was then able to ping out to the internet - moving me onto networking vyos2. 
 
 ***
