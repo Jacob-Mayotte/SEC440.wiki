@@ -13,9 +13,15 @@
 
 - I added another interface to match our adapters: `set interfaces ethernet eth2`  
 
-- Final interface configuration: 
+- Final interface configuration for vyos01: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/756c9adf-62e9-4ffb-81ab-ff094caf4ccd)
+
+- Final interface configuration for vyos01: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/cf08a98f-85b9-4aab-8e76-b166863c540b)
+
+
 
 - I then set the default gateway/dns server to the Gateway Firewall on the machine by running: 'set protocols static route 0.0.0.0/0 next-hop 10.0.17.2' followed by the cmd: 'set system name-server 10.0.17.2' followed by commit and save.
 
