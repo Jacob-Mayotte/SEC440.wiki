@@ -37,14 +37,23 @@ Step 3: Configuring web01
 
 ### Xubuntu (LAN + WAN) configuration: 
 
-- For xubuntu - LAN: 
+To change the hostname: `sudo hostnamectl set-hostname xubuntu-lan-jacob` - `hostname` to ensure change was applied
+
+Change default password: `sudo passwd`
+
+Add user: `sudo adduser jacob`
+
+Usermod for sudo priv's: `sudo usermod -aG sudo jacob` - `groups jacob` to ensure change applied
+
+Did the steps again for xubuntu-wan
+
+- For xubuntu - LAN Networking: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/333bb0d7-e0d9-4d8d-a0e6-abd6a98b8e2d)
 
-- xbunutu - WAN: 
+- xbunutu - WAN Networking: 
 
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d93ae5f0-984e-48fc-ba2c-bc6ef3da8959) 
-
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/0505243a-8f6c-4d22-999d-23bd72d762e9)
 *** 
 ### Create NAT Source rule on vyos01: 
 
@@ -55,3 +64,18 @@ Step 3: Configuring web01
 - Final Look: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/b904083c-8628-4d9d-8f18-34ef1a5c1f83)
+
+
+After looking at the network diagram and thinking about how the dns server/gateway will be changed due to vrrp, I realized that I will just be changing these addresses after altering VRRP. I recognized this after viewing this [Source](https://docs.vyos.io/en/latest/configuration/highavailability/index.html)and like I said the network diagram in the lab (Thank you for the hints on addressing). So I then went back into Lan ubuntu box, web01, and changed the following: 
+
+- For xubuntu - LAN Networking: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a9c0742c-8a3a-41c5-af56-f9c3fee43302)
+
+
+- For web01 networking: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/e7b8147a-ad67-414b-a828-9134dd180f17)
+
+
+
