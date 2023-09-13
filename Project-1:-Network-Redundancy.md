@@ -17,7 +17,7 @@
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/756c9adf-62e9-4ffb-81ab-ff094caf4ccd)
 
-- Final interface configuration for vyos01: 
+- Final interface configuration for vyos02: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/cf08a98f-85b9-4aab-8e76-b166863c540b)
 
@@ -61,16 +61,6 @@ Did the steps again for xubuntu-wan
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/0505243a-8f6c-4d22-999d-23bd72d762e9)
 *** 
-### Create NAT Source rule on vyos01: 
-
-- `set nat source rule 10`
-- `set nat source rule 10 outbound-interface eth0` 
-- `set nat source rule 10 source address 10.0.5.0/24`
-- `set nat source rule translation address masquerade`  
-- Final Look: 
-
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/b904083c-8628-4d9d-8f18-34ef1a5c1f83)
-
 
 After looking at the network diagram and thinking about how the dns server/gateway will be changed due to vrrp, I realized that I will just be changing these addresses after altering VRRP. I recognized this after viewing this [Source](https://docs.vyos.io/en/latest/configuration/highavailability/index.html)and like I said the network diagram in the lab (Thank you for the hints on addressing). So I then went back into Lan ubuntu box, web01, and changed the following: 
 
@@ -92,3 +82,184 @@ Allow ssh: `sudo firewall-cmd --permanent --zone=public --add-port=22/tcp`
 
 I then reloaded the firewall with: `sudo firewall-cmd --reload`
 
+### Configure DNS on both Vyos FW's: 
+
+- `set service dns forwarding allow-from 10.0.5.0/24`
+- `set service dns forwarding listen-address 10.0.5.1`
+- `set service dns forwarding system`
+
+Final Look on both machines: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/efe0e80f-3ff2-4af2-ad20-e2e88d236612)
+
+### Create NAT Source rule on vyos01 & 02: 
+
+- `set nat source rule 10`
+- `set nat source rule 10 description "nat from LAN-->WAN"`
+- `set nat source rule 10 outbound-interface eth0` 
+- `set nat source rule 10 source address 10.0.5.0/24`
+- `set nat source rule 10 translation address masquerade`  
+
+Final Look on Vyos1 & 2: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/e1820e36-c29e-4caf-8527-625646ff07a6)
+
+Next I set up vrrp by following this [guide](https://docs.vyos.io/en/latest/configuration/highavailability/index.html):
+
+- For vyos1:
+
+For the LAN eth interface configuration:
+- `set high-availability vrrp group LANGroup vrid 10`
+- `set high-availability vrrp group LANGroup interface eth1`
+- `set high-availability vrrp group LANGroup address 10.0.5.1/24`
+- `set high-availability vrrp group LANGroup priority 200`
+
+Final look:
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/7bec9cec-f9c4-44f3-8ec1-f18287736584)
+
+For the WAN eth interface config: 
+
+- `set high-availability vrrp group WANGroup12 vrid 162`
+- `set high- availability vrrp group WANGroup12 interface eth0`
+- `set high-availability vrrp group WANGroup12 address 10.0.17.112/24`
+- `set high-availability vrrp group WANGroup12 priority 200`
+
+Final look: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a932a4dc-6d84-4f01-ab96-05ed0f88333e)
+
+For the OPT eth interface config: 
+
+- `set high-availability vrrp group OPTGroup vrid 30`
+- `set high-availability vrrp group OPTGroup interface eth2`
+- `set high-availability vrrp group OPTGroup address 10.0.6.1/24`
+- `set high-availability vrrp group OPTGroup priority 200`
+
+Final look: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5706664c-0132-4d0e-ab1c-ad4a4b3020cb)
+
+And jsut a reminder: `commit` & `push` to apply vyos config changes. 
+
+- For vyos2:
+
+For the LAN eth interface configuration:
+- `set high-availability vrrp group LANGroup vrid 10`
+- `set high-availability vrrp group LANGroup interface eth1`
+- `set high-availability vrrp group LANGroup address 10.0.5.1/24`
+- `set high-availability vrrp group LANGroup priority 100`
+
+For the WAN eth interface config: 
+
+- `set high-availability vrrp group WANGroup12 vrid 162`
+- `set high-availability vrrp group WANGroup12 interface eth0`
+- `set high-availability vrrp group WANGroup12 address 10.0.17.112/24`
+- `set high-availability vrrp group WANGroup12 priority 100`
+
+For the OPT eth interface config: 
+
+- `set high-availability vrrp group OPTGroup vrid 30`
+- `set high-availability vrrp group OPTGroup interface eth2`
+- `set high-availability vrrp group OPTGroup address 10.0.6.1/24`
+- `set high-availability vrrp group OPTGroup priority 100`
+
+Final Look: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/85f67d3c-8d38-4b9f-8b95-2c60e88c14da)
+
+Next I knew I had to configure port forwarding on the vyos machines to permit http & ssh traffic: 
+
+Http port forwarding rule: 
+- `set nat destination rule 15 description "HTTP-->Web01"
+- `set nat destination rule 15 destination address 10.0.17.112`
+- `set nat destination rule 15 destination port 80`
+- `set nat destination rule 15 inbound-interface eth0`
+- `set nat destination rule 15 protocol tcp`
+- `set nat destination rule 15 translation address 10.0.5.100`
+- `set nat destination rule 15 translation port 80`
+
+Final rule:
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/08ae8690-6310-477e-8189-36a779707575)
+
+
+SSH port forwarding rule: 
+- `set nat destination rule 20 description "SSH-->Web01"
+- `set nat destination rule 20 destination address 10.0.17.112`
+- `set nat destination rule 20 destination port 22`
+- `set nat destination rule 20 inbound-interface eth0`
+- `set nat destination rule 20 protocol tcp`
+- `set nat destination rule 20 translation address 10.0.5.100`
+- `set nat destination rule 20 translation port 22`
+
+Final Rules: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/519c4316-c4ac-40cc-ae58-ba784c3ddda8)
+
+- **DO THIS FOR BOTH VYOS FW'S!!!**
+
+### Configure MFA on web01: 
+
+One of the last few requirements I know that need to be configured is 2fa on web01. To do this I followed this [guide](https://azdigi.com/blog/en/linux-server-en/configure-google-authenticator-ssh-on-centos-7/). 
+
+Below are the commands that were run to install this: 
+
+`sudo yum install epel-release -y`
+
+`yum install -y google-authenticator`
+
+`google-authenticator` // runs installer providing user input commands. I answered y,n,n,n,n
+
+This will also provide the key needed to configure mfa on the google authenticator application. I used the phone app and pressed the + button, and added my secret key. 
+
+`sudo vim /etc/pam.d/sshd` Made the following changes in the file: add a line at the bottom: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a7e38b53-cea0-4b23-8253-ea5e41b0bffc)
+
+- Add: `auth required pam_google_authenticator.so nullok` 
+
+Then I ran: `sudo vim /etc/ssh/sshd_config` and did the following: 
+
+- Change: `ChallenegeResponseAuthentication` to `yes`
+
+- Add: `AuthenticationMethods keyboard-interactive`
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5b1063cb-3a03-4866-8b7b-588070840d31)
+
+`systemctl restart sshd` // restarts the service
+
+Verify: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/f8e0d577-1e69-4bf3-a5f2-167428e25e1b)
+
+### Configure web page on web01
+
+Last but not least is the configuration of the webserver on web01. To do this I followed: [Guide](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7)
+
+`sudo yum update httpd` 
+
+`sudo yum install httpd`
+
+`sudo firewall-cmd --permanent --add-service=http` // enable the port 80 (http) service on web01
+
+`sudo firewall-cmd --reload`
+
+`sudo vi index.html` while in the var directory
+
+Filled this out with basic plain text for my web page. 
+
+`sudo systemctl enable httpd.service`
+
+`sudo systemctl start httpd.service`
+
+`sudo systemctl status httpd.service` // should say active
+
+Testing connectivity from xubuntu-lan: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/20307571-8086-4cb6-9ab4-43e62f1b2633)
+
+### Sources:
+- https://azdigi.com/blog/en/linux-server-en/configure-google-authenticator-ssh-on-centos-7/ 
+- https://docs.vyos.io/en/latest/configuration/highavailability/index.html
+- https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7
