@@ -78,4 +78,11 @@ After looking at the network diagram and thinking about how the dns server/gatew
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/e7b8147a-ad67-414b-a828-9134dd180f17)
 
 
+After reading: "Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls ->Web01, http (2 points), ssh (2 points)" from the lab. I knew I had to allow the ssh and http ports through the firewall: 
+
+Allow http: `sudo firewall-cmd --permanent --zone=public --add-port=80/tcp`
+
+Allow ssh: `sudo firewall-cmd --permanent --zone=public --add-port=22/tcp`
+
+I then reloaded the firewall with: `sudo firewall-cmd --reload`
 
