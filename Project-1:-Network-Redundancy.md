@@ -171,7 +171,7 @@ Final Look:
 Next I knew I had to configure port forwarding on the vyos machines to permit http & ssh traffic: 
 
 Http port forwarding rule: 
-- `set nat destination rule 15 description "HTTP-->Web01"
+- `set nat destination rule 15 description "HTTP-->Web01`
 - `set nat destination rule 15 destination address 10.0.17.112`
 - `set nat destination rule 15 destination port 80`
 - `set nat destination rule 15 inbound-interface eth0`
