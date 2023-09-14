@@ -25,4 +25,19 @@ Since I configured the VRRP interface last week, and have the 10.0.6 network con
 - `set nat source rule 20 translation address masquerade`
 
 ### Configure DNS on both FW's: 
-- ``
+- `set service dns forwarding allow-from 10.0.6.0/24` 
+
+This is the only command need since we set our listen address last week! 
+
+### Configure Web02: 
+
+- Set the network adapter under settings to LAN. 
+- I changed the password for the root account by running: `passwd`
+- I changed the hostname by running: `hostnamectl set-hostname web02-jacob`
+- Added my own sudo account by running: `adduser jacob` - 'passwd jacob` - 'usermod -aG wheel jacob`
+- Then I logged into my new sudo account
+- I opened nmtui, and set the ip address to the assigned address: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5e48f2b1-adc4-423a-80c9-d2612ac7bb9a)
+
+
