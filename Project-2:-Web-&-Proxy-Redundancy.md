@@ -26,6 +26,7 @@ Since I configured the VRRP interface last week, and have the 10.0.6 network con
 
 ### Configure DNS on both FW's: 
 - `set service dns forwarding allow-from 10.0.6.0/24` 
+- `set service dns forwarding listen-address 10.0.6.1`
 
 This is the only command need since we set our listen address last week! 
 
@@ -60,8 +61,50 @@ To ensure that these changes applied I connected to the web page from xubuntu la
 - `sudo adduser jacob`
 - `sudo usermod -aG sudo jacob`
 
-Next I had to edit the netplan configuration: - `` 
+Next I had to edit the netplan configuration: 
+
+- `cd /etc/`
+- `cd netplan/`
+- `sudo vim 00-installer-config.yaml` // edit netplan default file and make it look like this:  
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/77961780-89b6-4ed9-90cd-db1b0fb8ca51)
 
+- `sudo netplan apply` 
 
+Ping both 8.8.8.8 & google.com, both should work. Now repeat above on ha2-jacob: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/06dc58a1-329a-4ce3-8f2d-9d2ea81fbb35)
+
+!SEE THE CHANGES IN ADDRESS FOR THE DIFFERENT HAPROXY BOX - USE `SUDO NETPLAN APPLY`!
+
+Ping both 8.8.8.8 & google.com, both should work
+
+### Configure HAProxy: 
+
+- [Source](https://www.howtoforge.com/how-to-install-and-configure-haproxy-on-ubuntu-22-04/)
+
+- `sudo apt-get install haproxy -y`
+
+- `sudo vim /etc/haproxy/haproxy.cfg` and edit the file at the bottom by adding the highlighted portion the screenshot: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8b7be279-d4bb-481f-97be-409206ab3091)
+
+Once installed we should restart HAProxy: 
+
+- `sudo systemctl start haproxy`
+
+- `sudo systemctl enable haproxy`
+
+- `sudo systemctl status haproxy`
+
+Both should return that the haproxy service is enabled! 
+
+### Configure KeepAliveD: 
+
+https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/ 
+
+- [Source](https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/)
+
+### Sources: 
+- https://www.howtoforge.com/how-to-install-and-configure-haproxy-on-ubuntu-22-04/ 
+- https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/
