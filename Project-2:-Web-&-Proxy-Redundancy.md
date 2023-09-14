@@ -40,4 +40,19 @@ This is the only command need since we set our listen address last week!
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5e48f2b1-adc4-423a-80c9-d2612ac7bb9a)
 
+Now I ran the following to shut down the native firewall to web02: 
+
+- `systemctl stop firewalld.service` // stops the internal to allow traffic to port 80 
+
+Next I had to configure httpd on the box: 
+
+- `sudo yum install httpd`
+- `cd /var/www/html` 
+- `sudo vim index.html` // Add a line of text for the web page 
+
+To ensure that these changes applied I connected to the web page from xubuntu lan, then I tried from WAN, which failed because the class router was not aware of the web02's address. 
+
+
+
+
 
