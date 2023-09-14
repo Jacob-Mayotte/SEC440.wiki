@@ -52,7 +52,16 @@ Next I had to configure httpd on the box:
 
 To ensure that these changes applied I connected to the web page from xubuntu lan, then I tried from WAN, which failed because the class router was not aware of the web02's address. 
 
+### Configure HA1 &2: 
 
+- Set network adapters to OPT-adapter
+- `sudo hostnamectl set-hostname ha1-jacob`
+- `hostname` // double check change applied
+- `sudo adduser jacob`
+- `sudo usermod -aG sudo jacob`
 
+Next I had to edit the netplan configuration: - `` 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/77961780-89b6-4ed9-90cd-db1b0fb8ca51)
 
 
