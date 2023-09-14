@@ -259,6 +259,48 @@ Testing connectivity from xubuntu-lan:
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/20307571-8086-4cb6-9ab4-43e62f1b2633)
 
+### Testing: 
+
+* From WAN, using arp, determine the real firewall host behind your virtual IP: 
+
+With both FW's on: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8ae5105c-de60-4b8f-9f10-04d6373ca13d)
+
+With only Vyos02 on: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/202b688a-1256-4614-ac93-54fee5cec13e)
+
+
+
+* From xubuntu-lan, determine active firewall using tracepath 10.0.17.2
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d30c5338-a674-4153-850c-d8753b7158af)
+
+* Active WAN and LAN firewalls should be either vyos 1 or 2. 
+
+Check last screenshot
+
+* After shutting vyos01, Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls ->Web01
+
+For SSH: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/0849ea90-755b-45ce-a2e4-0e41f02d6405)
+
+For http: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a07c98ba-b0ae-4551-889c-0cf4fefd003e)
+
+* xubuntu-lan should still be able to route to the internet
+
+Just reload lan
+
+* After Vyos01 is off run the following: `tracepath 10.0.17.2`
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a8e86eea-0be6-4657-87f3-cbd5f5915f2c)
+
+See 10.0.5.3 as the first hops
+
 ### Sources:
 - https://azdigi.com/blog/en/linux-server-en/configure-google-authenticator-ssh-on-centos-7/ 
 - https://docs.vyos.io/en/latest/configuration/highavailability/index.html
