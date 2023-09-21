@@ -99,11 +99,31 @@ Once installed we should restart HAProxy:
 
 Both should return that the haproxy service is enabled! 
 
-### Configure KeepAliveD: 
-
-https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/ 
+### Configure KeepAliveD on HA1 & 2: 
 
 - [Source](https://www.questioncomputer.com/how-to-install-and-lab-keepalived-on-ubuntu-20-04-and-rocky-linux-8-5/)
+
+- `sudo -i` // elevated to root for this
+- `sudo apt update`
+- `sudo apt install keepalived -y`
+- While still in root navigate to: `cd /etc/keepalived`
+- `vim keepalived.conf`
+
+I had to create the configuration file on both machines with slight adjustments to implement redundancy, note the priority value between the configs: 
+
+- HA1: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8897b599-c8dd-4249-bc19-8bac1195e1b3)
+
+- HA2:
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/917f7639-6164-4958-9017-233798e9e6f5)
+
+After saving these config files, I restarted the keepalived service on both machines then ran status. 
+
+- `systemctl restart keepalived`
+- `systemctl status keepalived`
+
 
 ### Sources: 
 - https://www.howtoforge.com/how-to-install-and-configure-haproxy-on-ubuntu-22-04/ 
