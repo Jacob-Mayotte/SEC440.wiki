@@ -124,6 +124,35 @@ After saving these config files, I restarted the keepalived service on both mach
 - `systemctl restart keepalived`
 - `systemctl status keepalived`
 
+### Update NAT rules on both firewalls to reflect recent changes: 
+
+Pre-existing Rule: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/952bc2a3-1ef9-4220-a051-b2487e7e151b)
+
+I ran the following, just changing the translation address to point at the new keepalived addres (10.0.6.10)
+```
+del nat destination rule 15 translation address
+set net destination rule 15 translation address 10.0.6.10
+commit
+save
+```
+
+Final Rule: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/27abf096-056a-45b4-b3cd-97269d414257)
+
+
+Lastly, I just ensured the new services were functioning as expected: 
+
+```
+sudo systemctl enable haproxy.service
+sudo systemctl enable keepalived.service
+```
+
+#### Reflection: 
+
+This lab was quite fun! I really enjoyed the beginning of the class, where we all spoke out what steps should be taken, having this structure really assisted in doing the lab. I didn't have any hiccups with this lab due to the collaborative environment that was fostered in the classroom. Oliver, Cole and I stayed until the end of the period discussing the lab, and exchanging ideas. Ultimately, a really fun lab that improved the network a bit more in an infatuating way!
 
 ### Sources: 
 - https://www.howtoforge.com/how-to-install-and-configure-haproxy-on-ubuntu-22-04/ 
