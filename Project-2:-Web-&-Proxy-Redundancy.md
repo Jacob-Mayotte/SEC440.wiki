@@ -87,7 +87,7 @@ Ping both 8.8.8.8 & google.com, both should work
 
 - `sudo vim /etc/haproxy/haproxy.cfg` and edit the file at the bottom by adding the highlighted portion the screenshot: 
 
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8b7be279-d4bb-481f-97be-409206ab3091)
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/402a7581-889e-4f6a-974e-a4cf238ef0c4)
 
 Once installed we should restart HAProxy: 
 
@@ -113,11 +113,11 @@ I had to create the configuration file on both machines with slight adjustments 
 
 - HA1: 
 
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8897b599-c8dd-4249-bc19-8bac1195e1b3)
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/ff2a9c09-cb21-4b3b-9d6a-67fd32fbf13a)
 
 - HA2:
 
-![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/917f7639-6164-4958-9017-233798e9e6f5)
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/7380418d-056d-451c-ab08-ab762927c8b1)
 
 After saving these config files, I restarted the keepalived service on both machines then ran status. 
 
