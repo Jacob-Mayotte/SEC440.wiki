@@ -35,14 +35,17 @@ Following making the edits to the netplan config's, I ran: `sudo netplan apply` 
 
 ***
 
-Now I had to install MariaDB to fulfill step2: "Configure u1 as database servers - my recommendation is MariaDB (community version of MySQL)"
+Now I had to install MariaDB to fulfill step2: "Configure u1, u2, u3 as database servers - my recommendation is MariaDB (community version of MySQL)"
 
 * [Source](https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04)
 
-
+On all three machines: 
+```
 sudo apt update
 sudo apt install mariadb-server
-sudo mysql_secure_installation
+```
+
+Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
 
 ***
 
