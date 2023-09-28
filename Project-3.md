@@ -46,6 +46,7 @@ sudo mysql_secure_installation
 
 ***
 
+- You install mariaDB on all tree machines, but only run `sudo mysql_secure_installation` after configuring the cluster. The cluster is configured on ???
 Sources Used: 
 * https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04
 * https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
