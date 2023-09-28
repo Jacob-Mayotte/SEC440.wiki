@@ -31,3 +31,4 @@ sudo vim 00-installer-config.yaml // edit netplan default file and make it look 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8b8d8113-8bfc-457b-988b-d3249c96ebed)
 
+Following making the edits to the netplan config's, I ran: `sudo netplan apply` to make changes take effect
