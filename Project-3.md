@@ -84,7 +84,7 @@ Final look at file post edits:
 After completing the config file on this machine, I had to test the service: 
 
 * `sudo galera_new_cluster` 
-* `sudo systemctl status mariadb.service` // should be active now due to the last command initializing the service
+* `sudo systemctl status mariadb.service` // should be active now due to the last command initializing the serviceasdf
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/464a15a7-abcc-4b60-acaf-b595f7c08907)
 
@@ -93,6 +93,44 @@ Then I used: `sudo mysql -u root -p -e "Show status like 'wsrep_cluster_size'"`
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/4092de7b-7058-448e-96e5-045aefee2e27)
 
 Notice how the value is 1, this is because we have only added one machine to the cluster so far. 
+***
+Now on u2 & u3 we must install mariadb: 
+
+```
+sudo apt update -y
+sudo apt install mariadb-server -y
+```
+
+Jump into the same file as before: `sudo vim /etc/mysql/mariadb.conf.d/50-server.cnf`
+
+* Comment out the bind address like we did before
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/bd2c76c5-2c44-4bab-8d79-978f4d806ef4)
+
+* Add the following to the file: 
+
+```
+$ sudo vim /etc/mysql/mariadb.conf.d/50-server.cnf
+[galera]
+wsrep_on = ON
+wsrep_provider = /usr/lib/galera/libgalera_smm.so
+wsrep_node_name = "u2"
+wsrep_node_address = "10.0.5.202"
+wsrep_cluster_name = "JM Galera Cluster"
+wsrep_cluster_address = "gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+binlog_format = row
+log_error = /var/log/mysql/error.log
+default_storage_engine = InnoDB
+innodb_autoinc_lock_mode = 2
+
+# Allow server to accept all connections on all interfaces: 
+bind-address = 0.0.0.0
+
+# Optional Settings: 
+wsrep_provider_options = "gcache.size=300M;gcache.page_size=300M"
+wsrep_slave_threads = 4
+wsrep_sst_method = rsync
+```
 
 ###### Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
 
