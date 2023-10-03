@@ -44,8 +44,57 @@ On all three machines:
 sudo apt update
 sudo apt install mariadb-server
 ```
+***
+Now starting on U1, following this [Source](https://computingforgeeks.com/install-mariadb-galera-cluster-on-ubuntu-with-proxysql/) I edited the /etc/mysql/mariadb.conf.d/50-server.cnf
 
-Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
+First thing to do in this file is comment out the following line: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/c3e80b51-aaec-4662-b12f-c9c9032710fe)
+
+
+Next add the following configuration to the bottom of the file: 
+
+```
+$ sudo vim /etc/mysql/mariadb.conf.d/50-server.cnf
+[galera]
+wsrep_on = ON
+wsrep_provider = /usr/lib/galera/libgalera_smm.so
+wsrep_node_name = "u1"
+wsrep_node_address = "10.0.5.201"
+wsrep_cluster_name = "JM Galera Cluster"
+wsrep_cluster_address = "gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+binlog_format = row
+log_error = /var/log/mysql/error.log
+default_storage_engine = InnoDB
+innodb_autoinc_lock_mode = 2
+
+# Allow server to accept all connections on all interfaces: 
+bind-address = 0.0.0.0
+
+# Optional Settings: 
+wsrep_provider_options = "gcache.size=300M;gcache.page_size=300M"
+wsrep_slave_threads = 4
+wsrep_sst_method = rsync
+```
+
+Final look at file post edits: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/50ca8284-b53b-41e7-8241-7cccdc592a25)
+
+After completing the config file on this machine, I had to test the service: 
+
+* `sudo galera_new_cluster` 
+* `sudo systemctl status mariadb.service` // should be active now due to the last command initializing the service
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/464a15a7-abcc-4b60-acaf-b595f7c08907)
+
+Then I used: `sudo mysql -u root -p -e "Show status like 'wsrep_cluster_size'"`
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/4092de7b-7058-448e-96e5-045aefee2e27)
+
+Notice how the value is 1, this is because we have only added one machine to the cluster so far. 
+
+###### Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
 
 ***
 
@@ -53,3 +102,4 @@ Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_install
 Sources Used: 
 * https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04
 * https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
+* https://computingforgeeks.com/install-mariadb-galera-cluster-on-ubuntu-with-proxysql/
