@@ -131,10 +131,16 @@ wsrep_provider_options = "gcache.size=300M;gcache.page_size=300M"
 wsrep_slave_threads = 4
 wsrep_sst_method = rsync
 ```
-
-###### Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
+* NOTE THE NODE ADDRESS AND NAME CHANGE, They must be unique to each box. 
+* Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
 
 ***
+### Trials and Tribulations: 
+While adding the configurations to the 50-server-cnf on eac box, I absolutely killed myself while trying to troubleshoot an error when trying to turn on mariadb. I kept getting an exit code, so I had to run the following on u3: 
+
+* `sudo cat /var/log/mysql/error.log`
+
+When I ran this I knew I would receive clarification on where the config file wasn't working/failing, which gave me: `wsrep_ON=ON` the error was that in the variable wsrep_ON, I capitalized ON, it should have just been: `wsrep_on = ON`. TAKE YOUR TIME WHILE DOING THIS!
 
 - You install mariaDB on all tree machines, but only run `sudo mysql_secure_installation` after configuring the cluster. The cluster is configured on ???
 Sources Used: 
