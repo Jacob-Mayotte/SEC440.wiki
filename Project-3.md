@@ -135,6 +135,12 @@ wsrep_sst_method = rsync
 * Only on u1: AFTER INSTALLING/CONFIGURING THE CLUSTER: `sudo mysql_secure_installation`
 
 ***
+Now we must edit the haproxy configuration files to work as load balances for the databases, edit the haproxy config file on both: ha1 & ha2: `sudo vim /etc/haproxy/haproxy.cfg`
+
+Final look: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/8bdee485-ca2a-4d03-83c3-2164abc64366)
+
 ### Trials and Tribulations: 
 While adding the configurations to the 50-server-cnf on eac box, I absolutely killed myself while trying to troubleshoot an error when trying to turn on mariadb. I kept getting an exit code, so I had to run the following on u3: 
 
@@ -142,7 +148,9 @@ While adding the configurations to the 50-server-cnf on eac box, I absolutely ki
 
 When I ran this I knew I would receive clarification on where the config file wasn't working/failing, which gave me: `wsrep_ON=ON` the error was that in the variable wsrep_ON, I capitalized ON, it should have just been: `wsrep_on = ON`. TAKE YOUR TIME WHILE DOING THIS!
 
-- You install mariaDB on all tree machines, but only run `sudo mysql_secure_installation` after configuring the cluster. The cluster is configured on ???
+- You install mariaDB on all three machines, but only run `sudo mysql_secure_installation` after configuring the cluster 
+
+
 Sources Used: 
 * https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04
 * https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
