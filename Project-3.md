@@ -154,4 +154,10 @@ When I ran this I knew I would receive clarification on where the config file wa
 Sources Used: 
 * https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04
 * https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
+* https://www.howtoforge.com/how-to-setup-mariadb-galera-cluster-on-ubuntu-20-04/
 * https://computingforgeeks.com/install-mariadb-galera-cluster-on-ubuntu-with-proxysql/
+* https://www.server-world.info/en/note?os=Ubuntu_22.04&p=mariadb&f=5
+* https://www.cyberciti.biz/faq/how-to-show-list-users-in-a-mysql-mariadb-database/
+* https://itslinuxfoss.com/change-mysql-root-password-ubuntu-22-04/#google_vignette // change mysql password
+* https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_input_test
+* https://www.freecodecamp.org/news/creating-html-forms/ // used to find issue in html files
