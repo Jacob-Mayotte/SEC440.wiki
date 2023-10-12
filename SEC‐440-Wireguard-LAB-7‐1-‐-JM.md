@@ -59,3 +59,11 @@ sudo apt install wireguard
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/ffcecfd8-3c5d-4813-85c1-0ab262c006c4)
 
 *** 
+
+#### Inbound Rules on AWS: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/4a1af5c5-8c9f-4655-bc52-6b2831e1a6d8)
+
+
+#### Complete SSH: 
+
