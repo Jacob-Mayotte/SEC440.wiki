@@ -1,5 +1,31 @@
-##### Deliverable 1:
+Goals: 
+
+"SEC-440 Federated Identity Lab
+💡In this lab we are going to do a deep dive into how OAuth 2 actually works and we will implement some simple but effective github tradecraft procedures to keep sensitive data out of our source code repository."
+
+##### Deliverable 1: OAuth App
+
+Navigate to Github and enter Settings -> Dev Settings -> OAuth Apps -> Register a new app
+
+Fill in fields: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/3fc4622e-d12c-481b-a985-caa98a995952)
+
+Press: Register App
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/b8dd5238-a851-4cde-915f-42fbab1ae172)
+
+Since the app is now registered I generated a new client secret: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/32ed2ce4-f7d6-4754-92fb-f076c0d66722)
+
+
 
 ##### Deliverable 2:
 
 ##### Deliverable 3:
+
+
+CLIENT SECRET RN:
+
+68c0ab8069d2b1e2ab43f8f37cc681b12f7e4282
