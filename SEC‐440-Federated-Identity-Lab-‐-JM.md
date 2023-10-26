@@ -3,7 +3,7 @@ Goals:
 "SEC-440 Federated Identity Lab
 💡In this lab we are going to do a deep dive into how OAuth 2 actually works and we will implement some simple but effective github tradecraft procedures to keep sensitive data out of our source code repository."
 
-##### Deliverable 1: OAuth App
+##### OAuth App:
 
 Navigate to Github and enter Settings -> Dev Settings -> OAuth Apps -> Register a new app
 
@@ -27,7 +27,7 @@ The contents of file are the client secret key we just created under the oauth a
 
 I ran: `sudo chmod 664 [file_name]` to add permissions
 
-##### Deliverable 2: Configure Flask Application on xubunutuwan
+##### Configure Flask Application on xubunutuwan:
 
 First I installed necessary packages: 
 
@@ -40,8 +40,24 @@ pip3 install virtualenvwrapper
 
 Then I create a new directory: `mkdir ~/oauthlab` & a new file under new directory named: `creds.json`
 
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/69152209-5d2c-42ab-9d68-11e8976ca400)
 
-##### Deliverable 3:
+Inside of the creds.json file: 
+
+```
+{
+    "client_id":"[CLIENT_ID]",
+    "client_secret":"[CLIENT_SECRET]",
+    "authorization_base_url":"https://github.com/login/oauth/authorize",
+    "token_url":"https://github.com/login/oauth/access_token"
+}
+```
+
+I then created my webapp.py file and sourced the code from here: [Source](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) which was provided in the lab.
+
+
+
+##### Deliverable 1:
 
 
 CLIENT SECRET RN:
