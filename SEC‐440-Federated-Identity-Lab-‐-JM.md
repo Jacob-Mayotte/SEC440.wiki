@@ -55,7 +55,28 @@ Inside of the creds.json file:
 
 I then created my webapp.py file and sourced the code from here: [Source](https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example) which was provided in the lab.
 
+I added the customizations that were discussed in the lab as well. 
 
+Then I created the virtual environment: 
+```
+python3 -m venv ~/oauthlab/venv
+source ~/oauthlab/venv/bin/activate
+```
+And installed the listed requirements in the lab: 
+```
+pip3 install wheel
+pip3 install Flask
+pip3 install pyOpenSSL
+pip3 install requests_oauthlib
+```
+Then I finally could run the webapp: `python3 ~/oauthlab/webapp.py`
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/1ef92574-799a-458c-9f72-5aed0537c743)
+
+
+Navigate to: `https://127.0.0.1:5000`
+
+You should be greeted with a: "This site is insecure message" continue to the site, then login with your github creds. I was able to then complete the relevant deliverables to these steps in lab.
 
 ##### Deliverable 1:
 
