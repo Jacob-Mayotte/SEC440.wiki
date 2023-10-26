@@ -78,7 +78,28 @@ Navigate to: `https://127.0.0.1:5000`
 
 You should be greeted with a: "This site is insecure message" continue to the site, then login with your github creds. I was able to then complete the relevant deliverables to these steps in lab.
 
-##### Deliverable 1:
+##### Create OAuth Production App for AWS EC2 Instance:
+
+Configure new instance with new key, security group and elastic IP associated.  
+
+I followed our previous AWS lab to do these steps.
+
+1. Create New Key Pair
+2. Create a new Elastic IP
+
+3. Create Security Group (make sure to edit inbound rules!)
+
+
+4. Create Ubuntu Instance associated w the new security group
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5bd5e668-64ec-4266-83c7-5fdb7a17fa7b)
+
+
+
+New OAuth Key on GitHub: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/7abf68af-4009-477b-b6dd-f58205711e1c)
+
 
 
 CLIENT SECRET RN:
