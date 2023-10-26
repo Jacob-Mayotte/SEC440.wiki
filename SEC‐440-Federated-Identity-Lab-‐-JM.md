@@ -47,3 +47,6 @@ Then I create a new directory: `mkdir ~/oauthlab` & a new file under new directo
 CLIENT SECRET RN:
 
 68c0ab8069d2b1e2ab43f8f37cc681b12f7e4282
+
+Client ID
+da52a4d78cf901302e16
