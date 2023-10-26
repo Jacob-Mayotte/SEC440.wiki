@@ -85,26 +85,64 @@ Configure new instance with new key, security group and elastic IP associated.
 I followed our previous AWS lab to do these steps.
 
 1. Create New Key Pair
-2. Create a new Elastic IP
 
+Go to Key Pairs, create a new key pair: .rsa & .pem. Upload .pem file to google drive and access from there
+
+2. Create a new Elastic IP:
+
+For the Elastic IP I did the following: 
+
+Press: `Allocate Elastic IP Address` where I then could just associate the newly created address to the instance we created. This way in the future I can reconnect using the same address preventing having to do future config changes. 
 3. Create Security Group (make sure to edit inbound rules!)
 
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/e7684f0a-188c-4aac-8863-f4c294a2f67e)
 
 4. Create Ubuntu Instance associated w the new security group
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5bd5e668-64ec-4266-83c7-5fdb7a17fa7b)
 
+And make sure the elastic IP is associated to the correct instance (Should see): 
 
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/14d0226b-929d-4205-b18b-98f3ba69ce53)
 
 New OAuth Key on GitHub: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/7abf68af-4009-477b-b6dd-f58205711e1c)
 
+Generate a client secret key. Save key to file on newinstance after launching it. 
+
+***
+
+On XubuntuWan I SSH'd into the new AWS instance that I just created and transferred over my keypair.
+
+SSH: `ssh -i [private key pair] ubuntu@ec2-54-162-81-86.compute-1.amazonaws.com`
+
+Changed file permissions with: `sudo chmod 400 OAuth-JM-Prod-SEC440.pem`
+
+Then I created a `creds.json` file on this machine, populating fields with the new github key client id and secret key: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/9f743b0a-4fcd-4de6-be2d-74ebcd22fc50)
+
+Then I created `sudo vim webapp2.py` This was basically the same file with some alterations described in the lab. 
+
+Once this file was finished I ran the following commands to configure the python virtual environment: 
+```
+sudo apt update -y
+sudo apt install python3-pip build-essential libffi-dev python3-dev python3-setuptools libssl-dev -y
+sudo apt install python3.10-venv -y
+pip3 install virtualenvwrapper
+python3 -m venv ~/oauthlab/venv
+source ~/oauthlab/venv/bin/activate
+pip3 install wheel Flask pyOpenSSL requests_oauthlib
+```
+
+Then I tried to run the newly created webapp: `python3 ~/oauthlab/webapp2.py`
+
+Then I navigated to: `https://ec2-54-162-81-86.compute-1.amazonaws.com:5000` and had to authorize GitHub. After authorizing GitHub I was able to connect to the application: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/1322b381-255c-49da-873f-dbd7dc4ab327)
 
 
-CLIENT SECRET RN:
+##### Reflection: 
 
-68c0ab8069d2b1e2ab43f8f37cc681b12f7e4282
-
-Client ID
-da52a4d78cf901302e16
+This lab was extremeeeeely interesting and I learned a lot. The step by step guide as well was a really nice reset after some of the last few weeks labs. The GitHub integration was really interesting. I had explored this area of GitHub and was quite curious what it could actually be used for. Now I see that this one account can be used for many different programs! I am curious about what else can be done with OAuth!
