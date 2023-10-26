@@ -19,6 +19,13 @@ Since the app is now registered I generated a new client secret:
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/32ed2ce4-f7d6-4754-92fb-f076c0d66722)
 
+I then navigated to xubuntuwan and created a new file: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/010d8d9b-0129-4ba1-b64c-0f403da0198e)
+
+The contents of file are the client secret key we just created under the oauth app.
+
+I ran: `sudo chmod 664 [file_name]` to add permissions
 
 
 ##### Deliverable 2:
