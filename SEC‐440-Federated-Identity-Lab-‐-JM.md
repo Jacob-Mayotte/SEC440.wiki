@@ -27,8 +27,19 @@ The contents of file are the client secret key we just created under the oauth a
 
 I ran: `sudo chmod 664 [file_name]` to add permissions
 
+##### Deliverable 2: Configure Flask Application on xubunutuwan
 
-##### Deliverable 2:
+First I installed necessary packages: 
+
+```
+sudo apt update -y
+sudo apt install python3-pip build-essential libffi-dev python3-dev python3-setuptools libssl-dev -y
+sudo apt install python3.10-venv -y
+pip3 install virtualenvwrapper
+```
+
+Then I create a new directory: `mkdir ~/oauthlab` & a new file under new directory named: `creds.json`
+
 
 ##### Deliverable 3:
 
