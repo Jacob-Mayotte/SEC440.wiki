@@ -35,7 +35,7 @@ jacob.mayotte-adm:
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/33ff1b1d-7b81-41bf-9784-e421f17d9428)
 
-jacob.mayotte
+jacob.mayotte:
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/3dc313d1-795d-4f75-9d94-b030f931af8f)
 
@@ -57,6 +57,8 @@ Add-DhcpServerInDC -DnsName "AD01-jacob.jacob.local" -IpAddress 10.0.5.5
 
 To check if this worked, I powered on workstation01 and ran `ipconfig /renew`
 
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/7b9432b5-666a-45fa-bab7-4c25f7cdc943)
+
 ##### FS01: 
 * Set to LAN network adapter via vsphere GUI
 * Using PowerShell I ran `sconfig`
@@ -67,8 +69,22 @@ To check if this worked, I powered on workstation01 and ran `ipconfig /renew`
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/50f6a711-73ba-4fe1-8bac-99961318aedb)
 
 * Run a ping test on google.com/8.8.8.8 it should work
+* Entered back into `sconfig` and ran `1` to join `jacob.local`: Press `D` for domain, specify name of domain to join, type in the newly made domain admin account, a password prompt will appear then you should see the option to change the computer name, then restart the machine. To see if it joined the domain, I tried to sign in with my domain based admin user: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/3d9c3397-441a-4d96-9594-ad836aa082d6)
+
 
 
 
 ##### WKS01: 
 * Set to LAN network adapter via vsphere GUI
+
+Open up PS and ran ipconfig /renew - should reset: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/aee6d46e-b8e3-431f-9ab0-04460b506b8a)
+
+***
+
+### The actual lab: 
+
+
