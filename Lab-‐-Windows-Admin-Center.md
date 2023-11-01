@@ -10,7 +10,52 @@
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/3a4d093e-c601-4dde-9bb6-7457f2569479)
 
 * Please note that the DNS server was set to 10.0.5.1 at this point, forgot to screenshot. 
-* 
+* Using a admin PS session, I ran the following to install active Directory: 
+```
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName "jacob.local" // will ask for safemode admin pw
+```
+* Once the machine restarts, I installed DNs:
+```
+Install-WindowsFeature DNS -IncludeManagementTools // Install DNS and make records
+Add-DnsServerPrimaryZone -NetworkID 10.0.5.0/24 -ReplicationScope "Domain" // set DNS zone
+Add-DnsServerResourceRecordA -CreatePtr -Name "FS01-jacob" -ZoneName "jacob.local" -AllowUpdateAny -IPv4Address "10.0.5.7"
+Add-DnsServerResourceRecordPtr -Name "5" -ZoneName "5.0.10.in-addr.arpa" -AllowUpdateAny -AgeRecord -PtrDomainName "AD01-jacob.jacob.local" // used this to route to AD01-jacob
+```
+
+Once DNS was configured and the domain was made, I had to create a domain named user & domain administrator. To do this I used the GUI: 
+* Windows search bar: `Active Directory Users & Computers`
+* Create new user: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/83d5d2dc-f78d-4250-82d1-95d861be77d7)
+
+* Once user is made I right-clicked on the user and pressed properties, I edited what groups the newly made members were: 
+
+jacob.mayotte-adm: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/33ff1b1d-7b81-41bf-9784-e421f17d9428)
+
+jacob.mayotte
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/3dc313d1-795d-4f75-9d94-b030f931af8f)
+
+* Then I logged out of `Administrator` and tried to login to the newly made domain admin account: `jacob.mayotte-adm`
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/a5861f1f-115e-4abe-9aed-8b311f04956a)
+
+* Now I knew that I had to add wks01 to the domain, so I figured why not configure DHCP, to do I ran the following: 
+```
+Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DHCPServerv4Scope -Name "wac-scope" -StartRange 10.0.5.50 -EndRange 10.0.5.75 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 1.00:00:00
+Set-DHCPServerv4OptionValue -ScopeID 10.0.5.0 -DnsDomain jacob.local -DnsServer 10.0.5.5 -Router 10.0.5.1
+Add-DhcpServerInDC -DnsName "AD01-jacob.jacob.local" -IpAddress 10.0.5.5
+```
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/04bbb574-124f-4ee8-96ec-342ccf64f445)
+
+To check if this worked, I powered on workstation01 and ran `ipconfig /renew`
 
 ##### FS01: 
 * Set to LAN network adapter via vsphere GUI
@@ -22,18 +67,8 @@
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/50f6a711-73ba-4fe1-8bac-99961318aedb)
 
 * Run a ping test on google.com/8.8.8.8 it should work
-* Using a admin PS session, I ran the following to install active Directory: 
-```
-Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-Install-ADDSForest -DomainName "jacob.local" // will ask for safemode admin pw
-```
-* Once the machine restarts, I installed DNs:
-```
-Install-WindowsFeature DNS -IncludeManagementTools // Install DNS and make records
-Add-DnsServerPrimaryZone -NetworkID 10.0.5.0/24 -ReplicationScope "Domain" // set DNS zone
-Add-DnsServerResourceRecordA -CreatePtr -Name "FS01-jacob" -ZoneName "jacob.local" -AllowUpdateAny -IPv4Address "10.0.5.7"
-# Needed for routing to ad01 - did delete once while setting up fs01 and redid but I dont believe that did anything!
-Add-DnsServerResourceRecordPtr -Name "5" -ZoneName "5.0.10.in-addr.arpa" -AllowUpdateAny -AgeRecord -PtrDomainName "ad01-oliver.oliver.local"
-```
+
+
+
 ##### WKS01: 
 * Set to LAN network adapter via vsphere GUI
