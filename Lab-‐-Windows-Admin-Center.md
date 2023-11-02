@@ -117,4 +117,48 @@ Note! When I tried to connect to the URL it said the browser was not supported, 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/9c54b2e5-d882-403a-9bd1-572ac8e299c7)
 
-* Then I added the remaining PCs: 
+* Then I added the remaining WKS01-jacob: 
+
+Repeated the process above, but instead of choosing server I chose Windows PC's, and then searched Active Directory for: `WKS01-Jacob`
+
+All VMS:
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/e1fd17f5-14e7-46c6-9444-78af80193c0f)
+*** 
+##### Deliverable 2: 
+
+* Selected AD01 and then used domain admin to connect: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/c3ad7f2a-3ab4-49f5-840a-97a59dcbd2d5)
+
+* Entered settings (Top right web-page gear) and entered 'extensions' then serached for Active Directory: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/ae98ec90-2370-4033-9d17-f850561a7425)
+
+and installed it! Then repeated the process for DNS: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/c9e7d941-8644-4ba2-8775-17f334a90b2b)
+
+Once these steps were completed I could access AD01 and active directory on the machine and browse: 
+
+* AD: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/00306f44-9f1c-4b59-9afa-b643ecff2f9b)
+
+* DNS: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/f578b9b0-7a0d-4f82-85a6-f74b852c90a6)
+
+* Records: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/627a9d70-fa18-4fa0-a7f3-3e2f038cf255)
+
+***
+##### Deliverable 3: Access WAC from browser on WKS 01, use remote PS tool to access PS terminal on AD01: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d70d15ac-3642-4113-ab8b-249759777632)
+
+##### Deliverable 4: WAC to remote into wks01: 
+
+
+
