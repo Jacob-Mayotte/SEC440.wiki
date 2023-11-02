@@ -79,6 +79,8 @@ To check if this worked, I powered on workstation01 and ran `ipconfig /renew`
 ##### WKS01: 
 * Set to LAN network adapter via vsphere GUI
 
+* Ran the following to set the system hostname and join domain: `Add-Computer -DomainName jacob.local -NewName WKS01-jacob -Credential jacob.mayotte-adm -Restart`
+
 Open up PS and ran ipconfig /renew - should reset: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/aee6d46e-b8e3-431f-9ab0-04460b506b8a)
@@ -87,4 +89,32 @@ Open up PS and ran ipconfig /renew - should reset:
 
 ### The actual lab: 
 
+##### Deliverable 1: 
 
+On FS01 I opened Server Manager and clicked the link (Finallllly!!!): 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/df509ad5-d663-49db-adbb-32758ccdd609)
+
+Download Windows Admin Center by clicking the hyperlink: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/5a4d563a-1131-4017-b675-d6d75f834a74)
+
+* Went through the installer and kept default options. 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/f75c1f9f-e1f1-442c-9a06-e4e8b4839d0e)
+
+* I opened the URL provided and then pressed finish. I did get a sign-in prompt and just used my domain admin: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d9ed6baf-9251-42a3-a2e4-e21b070500ef)
+
+Note! When I tried to connect to the URL it said the browser was not supported, I tried to install edge but was told there is a group policy in place preventing installation so I tried to connect to the link: `https://fs01-jacob.jacob.local/` using Google and was able to: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/2980ce76-9ff3-466f-be13-9c97bb962960)
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/f44c43cd-c088-46b3-a539-8e6159e8cf28)
+
+* Now I added AD01: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/9c54b2e5-d882-403a-9bd1-572ac8e299c7)
+
+* Then I added the remaining PCs: 
