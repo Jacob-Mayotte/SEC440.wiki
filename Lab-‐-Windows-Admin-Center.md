@@ -160,5 +160,28 @@ Once these steps were completed I could access AD01 and active directory on the 
 
 ##### Deliverable 4: WAC to remote into wks01: 
 
+Using the following sources: 
+
+[Source 1](https://4sysops.com/wiki/enable-powershell-remoting/) & [Source 2](https://www.techrepublic.com/article/how-to-enable-powershell-remoting-via-group-policy/)
+
+I was able to achieve: 
+
+https://www.techrepublic.com/article/how-to-enable-powershell-remoting-via-group-policy/
+
+Note: 
+
+Login with `JACOB\jacob.mayotte-adm` for wks01
 
 
+##### Reflection: 
+
+Just wanted to note for deliverable 4 I tried to follow these two sources: 
+1. https://server-essentials.com/support/windows-admin-center-connection-error-winrm-cannot-complete-the-operation#
+2. https://server-essentials.com/support/wmi-filter-for-a-group-policy-that-queries-for-a-specific-version-of-windows-with-producttype
+
+And when I did this word for word I was able to atleast have this changed: 
+
+![image](https://github.com/Jacob-Mayotte/SEC440/assets/71035380/d9caa0cc-dbba-4a2e-9d07-3044bc9a86db)
+
+
+However, my credentials would not work even though I knew they were correct, so I tried another soultion. 
